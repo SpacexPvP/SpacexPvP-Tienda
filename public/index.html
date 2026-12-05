@@ -1,1 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="Tienda oficial de SpaceX PvP: rangos, tags personalizados y solicitudes de unban.">
+<title>SpaceX PvP | Tienda oficial</title>
+<style>
+:root{--bg:#10131d;--surface:#171c29;--surface2:#1d2433;--line:#30394b;--text:#f4f6fb;--muted:#a6afc0;--blue:#7db9ff;--blue2:#477fd0;--gold:#e9c77e;--green:#80d7b4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.topbar{background:#0b0e16;border-bottom:1px solid #252c3a}
+.navwrap{max-width:1220px;margin:auto;min-height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:1.3px;font-size:16px;white-space:nowrap}
+.brand-mark{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(145deg,#80bfff,#6b79db);color:#101725;font-size:20px}
+.brand small{display:block;font-size:9px;color:#8f9bb0;letter-spacing:2px;margin-top:2px}
+.navlinks{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.navlinks a{font-size:12px;color:#c5ccda;padding:10px 12px;border-radius:8px}
+.navlinks a:hover,.navlinks a.active{background:#222b3c;color:#fff}
+.nav-right{font-size:11px;color:#9da9bc;white-space:nowrap}
+.subnav{background:#141a26;border-bottom:1px solid #2a3242}
+.subnav-inner{max-width:1220px;margin:auto;padding:11px 22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.subnav a{border:1px solid #354154;background:#1a2230;border-radius:6px;padding:8px 12px;color:#cbd4e3;font-size:10px;font-weight:850;letter-spacing:.65px}
+.subnav a:hover{border-color:#729ed5;color:#fff}
+main{max-width:1220px;margin:auto;padding:24px 22px 58px}
+.hero{min-height:275px;position:relative;overflow:hidden;border:1px solid #35445b;border-radius:13px;background:
+linear-gradient(90deg,rgba(9,15,27,.98) 0%,rgba(12,22,40,.88) 47%,rgba(17,32,56,.25) 100%),
+radial-gradient(circle at 78% 42%,#527bb8 0%,#263e69 18%,#172943 38%,#101927 70%);
+display:flex;align-items:center;padding:38px 42px;margin-bottom:30px}
+.hero:before{content:"";position:absolute;right:9%;top:-100px;width:390px;height:390px;border-radius:50%;border:1px solid #9cc6ff35;box-shadow:0 0 0 30px #8bbcff09,0 0 0 70px #8bbcff08,0 0 80px #477fc044}
+.hero:after{content:"";position:absolute;right:18%;top:74px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#d4e6ff,#7395d2 52%,#2a416e);box-shadow:0 0 65px #81aaff77}
+.hero-content{position:relative;z-index:1;max-width:610px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;color:#b8d8ff;font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
+.hero-tag i{width:7px;height:7px;border-radius:50%;background:#83dfbd;box-shadow:0 0 12px #83dfbd}
+h1{font-size:clamp(34px,5vw,57px);line-height:1.03;letter-spacing:-2px;margin:14px 0 12px}
+h1 span{color:#91bfff}
+.hero p{max-width:520px;color:#b1bdcf;font-size:14px;line-height:1.7;margin:0}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:7px;padding:11px 16px;font-size:11px;font-weight:900;letter-spacing:.45px;cursor:pointer;transition:.18s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.btn-blue{background:linear-gradient(100deg,#8ec5ff,#6994e4);color:#0c1727}
+.btn-dark{background:#202b3d;border:1px solid #465875;color:#e2eafa}
+.welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 19px;border:1px solid var(--line);border-radius:9px;background:#171d29;margin-bottom:30px}
+.welcome strong{font-size:14px}.welcome p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.currency{font-size:10px;color:#aab6c8;border:1px solid #39465b;background:#1e2736;border-radius:6px;padding:8px 10px;white-space:nowrap}
+.category{margin:0 0 35px}
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat-head .symbol{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:#23344d;color:#a9d1ff;font-size:17px}
+.cat-head h2{font-size:19px;margin:0;letter-spacing:.2px}
+.cat-head p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.cat-head .rule{height:1px;background:#30394b;flex:1;margin-left:8px}
+.cat-count{font-size:10px;color:#9eabc0;border:1px solid #364154;border-radius:5px;padding:6px 8px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.products.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product{background:linear-gradient(160deg,#1d2636,#171d29);border:1px solid #303d51;border-radius:10px;overflow:hidden;min-width:0;transition:.18s}
+.product:hover{border-color:#6287b7;transform:translateY(-2px);box-shadow:0 12px 25px #0003}
+.product-art{height:112px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 42%,#385987 0%,#243c5e 30%,#1b2a41 65%,#182131 100%)}
+.product-art:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #a5caff33;border-radius:50%;box-shadow:0 0 0 15px #a5caff08,0 0 0 31px #a5caff06}
+.product-art .glyph{position:relative;font-size:42px;color:#d4e5ff;text-shadow:0 4px 22px #a7caff88}
+.product-art.tag-art{background:radial-gradient(circle at 50% 40%,#315c62,#1a343d 62%,#172630)}
+.product-art.unban-art{background:radial-gradient(circle at 50% 40%,#58446e,#302842 62%,#211d2d)}
+.product-info{padding:14px}
+.product-label{font-size:9px;color:#9cbde8;font-weight:900;letter-spacing:1.25px;text-transform:uppercase}
+.product h3{font-size:16px;margin:6px 0 6px}
+.product p{font-size:11px;line-height:1.55;color:#aab5c7;margin:0;min-height:34px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #30394b}
+.price{font-size:22px;font-weight:950;color:var(--gold);letter-spacing:-.6px;white-space:nowrap}
+.price small{font-size:9px;color:#aeb9ca;letter-spacing:1px}
+.product-actions{display:flex;gap:7px;align-items:center}
+.btn-view{background:#202a3b;border:1px solid #5a79a2;color:#d9eaff;padding:9px 12px}
+.btn-buy{background:linear-gradient(100deg,#e7c985,#d6b66e);color:#201b11;padding:9px 12px}
+.single-action{width:100%;margin-top:12px}
+.single-action .btn{width:100%}
+.info-strip{border:1px solid #3b4051;background:#1b1c2b;border-radius:9px;padding:13px 15px;color:#b9bfd0;font-size:11px;line-height:1.65;margin-top:13px}
+.info-strip b{color:#f0d28f}
+.how{margin-top:42px}
+.how-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px}
+.how-card,.steps-card{border:1px solid #303c50;border-radius:10px;background:#171f2d;padding:20px}
+.how-card h2{font-size:20px;margin:0 0 9px}.how-card p{font-size:12px;line-height:1.7;color:#aab6c8;margin:0}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.step{display:flex;gap:10px;font-size:11px;line-height:1.55;color:#b3bfd0}
+.step-no{flex:none;width:25px;height:25px;display:grid;place-items:center;border-radius:6px;background:#263c5b;color:#b9d9ff;font-size:10px;font-weight:950}
+.step b{display:block;color:#f0f3f9;font-size:11px;margin-bottom:3px}
+.realm{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid #3c4d68;background:linear-gradient(100deg,#1c2c43,#182130);border-radius:9px;padding:16px 19px;margin-top:14px}
+.realm-label{font-size:9px;letter-spacing:1.6px;font-weight:900;color:#9ebfe9}
+.realm-code{display:block;color:#f0d18b;font:700 16px ui-monospace,Consolas,monospace;margin-top:6px}
+.copy{border:1px solid #506987;background:#24374f;color:#e3edfb;border-radius:6px;padding:10px 13px;font-size:10px;font-weight:900;cursor:pointer}
+.faq{margin-top:40px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+details{border:1px solid #303c50;border-radius:8px;background:#171e2b;padding:13px 15px}
+summary{cursor:pointer;font-size:12px;font-weight:850;color:#e5eaf3}
+details p{font-size:11px;line-height:1.65;color:#aab6c8;margin:10px 0 0}
+.discord{margin-top:35px;padding:22px;border:1px solid #3a4c69;border-radius:10px;background:linear-gradient(105deg,#1d2c43,#171e2c);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.discord h2{font-size:19px;margin:0 0 6px}.discord p{font-size:11px;color:#afbbcd;margin:0;line-height:1.6}
+footer{border-top:1px solid #252e3e;background:#0c1018;padding:22px}
+.footer-inner{max-width:1220px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#7f8ba0;font-size:10px}
+.footer-inner strong{color:#c8d4e6;letter-spacing:1.1px}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#050811d9;backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal-box{width:min(470px,100%);border:1px solid #587aa5;border-radius:12px;background:linear-gradient(155deg,#202d43,#141b29);padding:22px;box-shadow:0 25px 80px #0009}
+.modal-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-kicker{font-size:9px;color:#a9caff;font-weight:950;letter-spacing:1.7px}
+.close{background:#273449;border:1px solid #465b78;color:#e3eaf5;padding:7px 10px}
+.modal-box h3{font-size:23px;margin:13px 0 5px}
+.modal-cost{font-size:22px;color:var(--gold);font-weight:950}
+.modal-box p{font-size:12px;line-height:1.7;color:#b4c0d2}
+.claim-title{font-size:10px;color:#9fbce3;font-weight:900;letter-spacing:1.3px;margin-top:17px}
+.claim-list{list-style:none;padding:0;margin:7px 0 16px}
+.claim-list li{font-size:11px;color:#d5dfed;padding:8px 0;border-bottom:1px solid #344258}
+.claim-list li:before{content:"✓";color:#8de0b8;font-weight:950;margin-right:9px}
+.modal-actions{display:flex;gap:9px}.modal-actions .btn{flex:1}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero:before{right:-5%}.hero:after{right:15%}}
+@media(max-width:620px){.navwrap{padding:12px 15px;align-items:flex-start;flex-direction:column}.navlinks{width:100%}.navlinks a{padding:8px 9px;font-size:11px}.nav-right{display:none}.subnav-inner{padding:10px 15px}main{padding:16px 15px 42px}.hero{padding:28px 22px;min-height:245px}.hero:before{right:-37%;opacity:.7}.hero:after{right:6%;opacity:.5}.welcome{align-items:flex-start;flex-direction:column}.how-grid{grid-template-columns:1fr}.discord{align-items:flex-start;flex-direction:column}.cat-count{display:none}}
+@media(max-width:430px){.products,.products.three{grid-template-columns:1fr}.product{display:grid;grid-template-columns:104px 1fr}.product-art{height:100%;min-height:165px}.product-info{padding:12px}.product p{min-height:0}.product-bottom{align-items:flex-start;flex-direction:column}.product-actions{width:100%}.product-actions .btn{flex:1}.steps,.faq-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-1.3px}.modal-actions{flex-direction:column}}
 
+/* Turnstile gate */
+body.gated{overflow:hidden}body.gated main,body.gated .topbar,body.gated .subnav,body.gated footer{visibility:hidden}
+#securityGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 35%,#203b61 0,#101827 42%,#080b12 100%);}
+#securityGate .gate-card{width:min(440px,100%);padding:28px 24px;border:1px solid #526b8d;border-radius:15px;background:linear-gradient(155deg,#202d43,#111824);box-shadow:0 25px 80px #000a;text-align:center}
+#securityGate .gate-mark{font-size:34px;color:#a9ceff}#securityGate h2{margin:10px 0 8px;font-size:23px}#securityGate p{margin:0 0 20px;color:#afbdd0;font-size:12px;line-height:1.65}
+#turnstileBox{display:flex;justify-content:center;min-height:66px}#gateStatus{min-height:20px;margin-top:12px;color:#aebbd0;font-size:11px}#gateStatus.error{color:#ff9c9c}
+</style>
+</head>
+<body class="gated">
+<div id="securityGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+ <div class="gate-card"><div class="gate-mark">✦</div><div class="hero-tag" style="justify-content:center">SEGURIDAD SPACEX PVP</div><h2 id="gateTitle">Verifica que eres humano</h2><p>Completa la verificación de seguridad para entrar a la tienda oficial.</p><div id="turnstileBox"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGhkmd_W6lPTL9Ok" data-callback="turnstilePassed" data-expired-callback="turnstileExpired" data-error-callback="turnstileError" data-theme="dark"></div></div><div id="gateStatus" aria-live="polite">Esperando verificación…</div></div>
+</div>
+
+<div class="topbar">
+ <div class="navwrap">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>SPACEX PVP<small>TIENDA OFICIAL</small></span></a>
+  <nav class="navlinks">
+   <a class="active" href="#">Inicio</a><a href="#rangos">Tienda</a><a href="#como-comprar">Guía de compra</a><a href="#faq">Preguntas</a>
+  </nav>
+  <div class="nav-right">ES · USD $</div>
+ </div>
+</div>
+<div class="subnav"><div class="subnav-inner">
+ <a href="#rangos">RANGOS</a><a href="#tags">TAGS PERSONALIZADOS</a><a href="#unbans">UNBANS</a>
+</div></div>
+<main>
+ <section class="hero">
+  <div class="hero-content">
+   <div class="hero-tag"><i></i> BIENVENIDO A SPACEX PVP</div>
+   <h1>LA TIENDA OFICIAL<br><span>DE TU REALM</span></h1>
+   <p>Consigue rangos exclusivos, personaliza tu identidad y consulta las opciones de unban. ¡Gracias por apoyar y formar parte de nuestra comunidad!</p>
+   <div class="hero-buttons"><a class="btn btn-blue" href="#rangos">EXPLORAR TIENDA</a><a class="btn btn-dark" href="#como-comprar">CÓMO COMPRAR</a></div>
+  </div>
+ </section>
+ <div class="welcome"><div><strong>Bienvenido a la tienda oficial de SpaceX PvP</strong><p>Selecciona una categoría para ver los productos disponibles. Todos los precios están expresados en dólares estadounidenses.</p></div><span class="currency">IDIOMA: ESPAÑOL&nbsp; · &nbsp;MONEDA: USD $</span></div>
+
+ <section class="category" id="rangos">
+  <div class="cat-head"><span class="symbol">♛</span><div><h2>RANGOS VIP</h2><p>Beneficios exclusivos para destacar dentro del Realm</p></div><span class="rule"></span><span class="cat-count">04 PRODUCTOS</span></div>
+  <div class="products">
+   <article class="product"><div class="product-art"><span class="glyph">♛</span></div><div class="product-info"><div class="product-label">RANGO EXCLUSIVO</div><h3>VIP</h3><p>Obtén beneficios exclusivos y destaca dentro del Realm.</p><div class="product-bottom"><div class="price">$4 <small>USD</small></div><div class="product-actions"><button class="btn btn-view" onclick="openRank('VIP',4,'Obtén beneficios exclusivos y destaca dentro del Realm.')">VER</button><a class="btn btn-buy" href="https://www.paypal.me/Malcom/4" target="_blank" rel="noopener">COMPRAR</a></div></div></div></article>
+   <article class="product"><div class="product-art"><span class="glyph">✧</span></div><div class="product-info"><div class="product-label">RANGO EXCLUSIVO</div><h3>Galaxy</h3><p>Un rango especial para quienes quieren subir de nivel.</p><div class="product-bottom"><div class="price">$8 <small>USD</small></div><div class="product-actions"><button class="btn btn-view" onclick="openRank('Galaxy',8,'Un rango especial para quienes quieren subir de nivel.')">VER</button><a class="btn btn-buy" href="https://www.paypal.me/Malcom/8" target="_blank" rel="noopener">COMPRAR</a></div></div></div></article>
+   <article class="product"><div class="product-art"><span class="glyph">☄</span></div><div class="product-info"><div class="product-label">RANGO EXCLUSIVO</div><h3>SpaceX</h3><p>Un rango destacado con ventajas especiales.</p><div class="product-bottom"><div class="price">$14 <small>USD</small></div><div class="product-actions"><button class="btn btn-view" onclick="openRank('SpaceX',14,'Un rango destacado con ventajas especiales.')">VER</button><a class="btn btn-buy" href="https://www.paypal.me/Malcom/14" target="_blank" rel="noopener">COMPRAR</a></div></div></div></article>
+   <article class="product"><div class="product-art"><span class="glyph">♜</span></div><div class="product-info"><div class="product-label">RANGO EXCLUSIVO</div><h3>Eterno</h3><p>El rango más exclusivo de nuestra tienda.</p><div class="product-bottom"><div class="price">$18 <small>USD</small></div><div class="product-actions"><button class="btn btn-view" onclick="openRank('Eterno',18,'El rango más exclusivo de nuestra tienda.')">VER</button><a class="btn btn-buy" href="https://www.paypal.me/Malcom/18" target="_blank" rel="noopener">COMPRAR</a></div></div></div></article>
+  </div>
+ </section>
+
+ <section class="category" id="tags">
+  <div class="cat-head"><span class="symbol" style="background:#1d3a3b;color:#8be0d8">⌁</span><div><h2>TAGS PERSONALIZADOS</h2><p>Una etiqueta propia para tu identidad dentro del Realm</p></div><span class="rule"></span><span class="cat-count">01 PRODUCTO</span></div>
+  <div class="products three">
+   <article class="product"><div class="product-art tag-art"><span class="glyph">⌁</span></div><div class="product-info"><div class="product-label">PERSONALIZACIÓN</div><h3>Tag personalizado</h3><p>Solicita una etiqueta personalizada para tu nombre. Sujeta a las reglas y aprobación del staff.</p><div class="product-bottom"><div class="price">$5 <small>USD</small></div></div><div class="single-action"><a class="btn btn-buy" href="https://www.paypal.me/Malcom/5" target="_blank" rel="noopener">SOLICITAR TAG</a></div></div></article>
+  </div>
+ </section>
+
+ <section class="category" id="unbans">
+  <div class="cat-head"><span class="symbol" style="background:#382b48;color:#d4b5ff">⌛</span><div><h2>UNBANS</h2><p>Solicitudes para que el staff revise una sanción</p></div><span class="rule"></span><span class="cat-count">03 PRODUCTOS</span></div>
+  <div class="products three">
+   <article class="product"><div class="product-art unban-art"><span class="glyph">⌛</span></div><div class="product-info"><div class="product-label">SOLICITUD DE REVISIÓN</div><h3>Baneo de días</h3><p>Solicitud de revisión para sanciones por días.</p><div class="product-bottom"><div class="price">$3 <small>USD</small></div></div><div class="single-action"><a class="btn btn-buy" href="https://www.paypal.me/Malcom/3" target="_blank" rel="noopener">SOLICITAR UNBAN</a></div></div></article>
+   <article class="product"><div class="product-art unban-art"><span class="glyph">◷</span></div><div class="product-info"><div class="product-label">SOLICITUD DE REVISIÓN</div><h3>Baneo de meses</h3><p>Solicitud de revisión para sanciones por meses.</p><div class="product-bottom"><div class="price">$5 <small>USD</small></div></div><div class="single-action"><a class="btn btn-buy" href="https://www.paypal.me/Malcom/5" target="_blank" rel="noopener">SOLICITAR UNBAN</a></div></div></article>
+   <article class="product"><div class="product-art unban-art"><span class="glyph">∞</span></div><div class="product-info"><div class="product-label">SOLICITUD DE REVISIÓN</div><h3>Baneo permanente</h3><p>Solicitud de revisión para sanciones permanentes.</p><div class="product-bottom"><div class="price">$8 <small>USD</small></div></div><div class="single-action"><a class="btn btn-buy" href="https://www.paypal.me/Malcom/8" target="_blank" rel="noopener">SOLICITAR UNBAN</a></div></div></article>
+  </div>
+  <div class="info-strip"><b>Importante:</b> pagar una solicitud de unban no garantiza que se retire la sanción. El staff revisará cada caso y tomará la decisión correspondiente.</div>
+ </section>
+
+ <section class="how" id="como-comprar">
+  <div class="cat-head"><span class="symbol">▤</span><div><h2>¿CÓMO COMPRAR?</h2><p>Sigue estos pasos para reclamar tu compra</p></div><span class="rule"></span></div>
+  <div class="how-grid">
+   <div class="how-card"><h2>Proceso de compra</h2><p>Después de realizar tu pago, abre un ticket en nuestro Discord. Envía el comprobante y tu gamertag para que el staff pueda verificar la compra y ayudarte con la entrega del producto.</p></div>
+   <div class="steps-card"><div class="steps">
+    <div class="step"><span class="step-no">01</span><span><b>Selecciona tu producto</b>Elige el rango, tag o solicitud que necesitas.</span></div>
+    <div class="step"><span class="step-no">02</span><span><b>Realiza el pago</b>Completa el pago mediante el botón de PayPal.</span></div>
+    <div class="step"><span class="step-no">03</span><span><b>Abre un ticket</b>En nuestro Discord, envía tu comprobante.</span></div>
+    <div class="step"><span class="step-no">04</span><span><b>Reclama tu compra</b>Indica tu gamertag y espera al staff.</span></div>
+   </div></div>
+  </div>
+  <div class="realm"><div><div class="realm-label">CÓDIGO DEL REALM</div><code class="realm-code" id="realmCode">TUAE4gRRaNaDTrY</code></div><button class="copy" onclick="copyCode(this)">COPIAR CÓDIGO</button></div>
+ </section>
+
+ <section class="faq" id="faq">
+  <div class="cat-head"><span class="symbol">?</span><div><h2>PREGUNTAS FRECUENTES</h2><p>Información útil antes de realizar tu compra</p></div><span class="rule"></span></div>
+  <div class="faq-grid">
+   <details><summary>¿Cómo recibo mi rango?</summary><p>Después del pago, abre un ticket en Discord, envía tu comprobante y tu gamertag. El staff verificará tu compra y te indicará cómo reclamarlo.</p></details>
+   <details><summary>¿Dónde reclamo mi compra?</summary><p>En el servidor de Discord de SpaceX PvP, mediante un ticket de soporte.</p></details>
+   <details><summary>¿Puedo personalizar mi tag?</summary><p>Sí. Envía el texto que deseas al abrir tu ticket. El tag debe respetar las reglas del Realm y ser aprobado por el staff.</p></details>
+   <details><summary>¿El pago de un unban garantiza el desbloqueo?</summary><p>No. Es una solicitud de revisión. El staff evaluará cada caso antes de tomar una decisión.</p></details>
+  </div>
+ </section>
+ <section class="discord">
+  <div><h2>¿NECESITAS AYUDA?</h2><p>Abre un ticket en nuestro Discord para consultas, comprobantes y reclamaciones.</p></div>
+  <a class="btn btn-blue" href="#como-comprar">VER CÓMO RECLAMAR</a>
+ </section>
+</main>
+<footer><div class="footer-inner"><span><strong>SPACEX PVP</strong> · TIENDA OFICIAL</span><span>Esta tienda no está afiliada ni respaldada por Mojang o Microsoft.</span><span>© SpaceX PvP</span></div></footer>
+
+<div class="modal" id="rankModal" role="dialog" aria-modal="true" aria-labelledby="rankTitle" onclick="if(event.target===this)closeRank()">
+ <div class="modal-box">
+  <div class="modal-top"><span class="modal-kicker">DETALLES DEL RANGO</span><button class="btn close" onclick="closeRank()" aria-label="Cerrar">✕</button></div>
+  <h3 id="rankTitle">VIP</h3><div class="modal-cost" id="rankPrice">$4 USD</div>
+  <p id="rankDescription"></p>
+  <div class="claim-title">¿QUÉ PUEDES RECLAMAR?</div>
+  <ul class="claim-list"><li>La recompensa y los beneficios correspondientes al rango seleccionado.</li><li>La entrega se coordina con el staff mediante un ticket de Discord.</li><li>Presenta tu comprobante de pago y tu gamertag para verificar la compra.</li></ul>
+  <div class="modal-actions"><a class="btn btn-buy" id="rankBuy" href="#" target="_blank" rel="noopener">COMPRAR RANGO</a><button class="btn btn-dark" onclick="closeRank()">CERRAR</button></div>
+ </div>
+</div>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+let turnstileToken = null;
+async function turnstilePassed(token){
+ const status=document.getElementById('gateStatus'); status.classList.remove('error'); status.textContent='Comprobando seguridad…';
+ try{
+  const response=await fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+  const result=await response.json();
+  if(!response.ok || !result.success) throw new Error('No se pudo validar la verificación.');
+  turnstileToken=token; document.body.classList.remove('gated'); document.getElementById('securityGate').remove();
+ }catch(e){status.textContent='No se pudo verificar. Recarga la página e inténtalo de nuevo.';status.classList.add('error');if(window.turnstile)turnstile.reset();}
+}
+function turnstileExpired(){const s=document.getElementById('gateStatus');s.textContent='La verificación expiró. Complétala nuevamente.';s.classList.remove('error');}
+function turnstileError(){const s=document.getElementById('gateStatus');s.textContent='No se pudo cargar la verificación. Revisa tu conexión.';s.classList.add('error');}
+</script>
+<script>
+function openRank(name,price,description){
+ document.getElementById('rankTitle').textContent=name;
+ document.getElementById('rankPrice').textContent='$'+price+' USD';
+ document.getElementById('rankDescription').textContent=description+' Consulta aquí las recompensas que puedes reclamar y los pasos para recibirlas.';
+ document.getElementById('rankBuy').href='https://www.paypal.me/Malcom/'+price;
+ document.getElementById('rankModal').classList.add('open');
+ document.body.style.overflow='hidden';
+}
+function closeRank(){document.getElementById('rankModal').classList.remove('open');document.body.style.overflow=''}
+function copyCode(btn){
+ const code=document.getElementById('realmCode').textContent;
+ const done=()=>{btn.textContent='¡COPIADO!';setTimeout(()=>btn.textContent='COPIAR CÓDIGO',1700)};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(code).then(done);return}
+ const el=document.createElement('textarea');el.value=code;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove();done();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeRank()});
+</script>
+</body>
+</html>
